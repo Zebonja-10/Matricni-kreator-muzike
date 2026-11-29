@@ -1,0 +1,830 @@
+
+/* OSNOVNE POSTAVKE */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #111827;
+    color: #e5e7eb;
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* GLAVNI RASPORED */
+
+.app-container {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr) 250px;
+    min-height: calc(100vh - 70px);
+    transition: grid-template-columns 0.25s ease;
+}
+
+/* KADA JE MATRIČNI LABORATORIJ SAKRIVEN */
+.app-container:has(> .matrix-panel.panel-hidden) {
+    grid-template-columns: 190px minmax(0, 1fr);
+}
+
+
+/* SKRIVANJE PANELA */
+
+.panel-hidden {
+    display: none !important;
+}
+
+
+/* GORNJA NAVIGACIJA */
+
+.topbar {
+    min-height: 70px;
+    background-color: #182233;
+    border-bottom: 1px solid #2b374a;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 15px;
+    gap: 15px;
+}
+
+
+/* LOGO I NAZIV APLIKACIJE */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo-icon {
+    width: 64px;
+    height: 32px;
+
+    background-color: #2563eb;
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+}
+
+
+/* NAZIV PROJEKTA */
+
+.project-name {
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+
+/* KONTROLE INSTRUMENTA I BRZINE */
+
+.top-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.instrument,
+.bpm-control {
+    background-color: #222f42;
+    border: 1px solid #35445a;
+    border-radius: 6px;
+
+    padding: 9px 12px;
+    font-size: 12px;
+}
+
+.instrument strong {
+    color: #60a5fa;
+    margin-left: 5px;
+}
+
+.bpm-control span {
+    color: #60a5fa;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+
+/* GUMBI ZA REPRODUKCIJU */
+
+.control-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 85px;
+    min-height: 38px;
+
+    border: none;
+    border-radius: 6px;
+    transition: background-color 0.15s ease;
+    padding: 10px 16px;
+
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+
+    cursor: pointer;
+}
+
+.play-btn {
+    background-color: #2563eb;
+    color: white;
+}
+
+.play-btn:hover {
+    background-color: #344b8b;
+}
+
+.stop-btn {
+    background-color: #7c3d53;
+    color: white;
+}
+
+.stop-btn:hover {
+    background-color: #632d3f;
+}
+
+
+/* LIJEVI IZBORNIK */
+
+.sidebar {
+    background-color: #182233;
+    border-right: 1px solid #2b374a;
+
+    padding: 25px 15px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+/* NASLOVI U IZBORNIKU */
+
+.section-label {
+    color: #60a5fa;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 15px;
+}
+
+
+/* RASPORED NAVIGACIJSKIH GUMBA */
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+
+/* NAVIGACIJSKI GUMBI */
+
+.nav-item {
+    width: 100%;
+
+    background-color: transparent;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+
+    color: #aeb9ca;
+    text-align: center;
+
+    padding: 12px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-item:hover {
+    background-color: #253247;
+    color: white;
+}
+
+.nav-item.active {
+    background-color: #1e3a65;
+    color: #60a5fa;
+}
+
+
+/* DONJI DIO LIJEVOG IZBORNIKA */
+
+.project-status {
+    color: #fbbf24;
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+}
+
+.project-status.saved {
+    color: #4ade80;
+}
+
+
+/* GLAVNI RADNI PROSTOR */
+
+.workspace {
+    min-width: 0;
+    padding: 25px;
+    overflow: hidden;
+}
+
+
+/* ZAGLAVLJE RADNOG PROSTORA */
+
+.workspace-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+}
+
+
+/* OZNAKA TRENUTNOG TAKTA */
+
+.bar-label {
+    background-color: transparent;
+    border: none;
+
+    color: #60a5fa;
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: underline;
+}
+
+
+/* KLAVIRSKA MATRICA */
+
+.piano-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+}
+
+.piano-grid {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr);
+    width: 100%;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+#noteLabels {
+    display: grid;
+    grid-template-rows: repeat(49, 24px);
+}
+
+.grid-area {
+    display: grid;
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    grid-template-rows: repeat(49, 24px);
+
+    width: 100%;
+}
+
+.note-cell {
+    background-color: #182233;
+    border: 1px solid #2b374a;
+    min-width: 0;
+    transition: background-color 0.05s ease;
+    cursor: pointer;
+}
+
+.note-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #222f42;
+    border-bottom: 1px solid #35445a;
+
+    color: #aeb9ca;
+    font-size: 11px;
+}
+
+.note-cell:hover {
+    background-color: #35445a;
+}
+
+.note-cell.active {
+    background-color: #2563eb;
+    border-color: #60a5fa;
+    box-shadow: inset 0 0 0 1px #60a5fa;
+}
+
+.note-label.black-key {
+    background-color: #111827;
+    color: #60a5fa;
+}
+
+.note-label.white-key {
+    background-color: #e5e7eb;
+    color: #111827;
+}
+
+
+/* VREMENSKA CRTA */
+
+.timeline {
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #2b374a;
+}
+
+
+/* ZAGLAVLJE VREMENSKE CRTE */
+
+.panel-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    margin-bottom: 15px;
+}
+
+.panel-heading h2 {
+    color: #e5e7eb;
+    font-size: 20px;
+}
+
+.panel-heading span {
+    color: #60a5fa;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+/* ČETIRI TAKTA */
+
+.timeline-bars {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-left: 55px;
+    width: calc(100% - 55px);
+    margin-top: 5px;
+}
+
+.timeline-bar {
+    background-color: #222f42;
+    border: 1px solid #35445a;
+    color: #aeb9ca;
+    padding: 12px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    cursor: pointer;
+}
+
+.timeline-bar:hover {
+    background-color: #30415a;
+    border-color: #60a5fa;
+}
+
+.timeline-bar.active {
+    background-color: #1e3a65;
+    border-color: #2563eb;
+    color: #60a5fa;
+}
+
+.timeline-bar.has-notes {
+    background-color: #1e3a65;
+    border-color: #2563eb;
+    color: #60a5fa;
+}
+
+
+/* DESNI MATRIČNI LABORATORIJ */
+
+.matrix-panel {
+    background-color: #182233;
+    border-left: 1px solid #2b374a;
+    padding: 25px 15px;
+    min-width: 0;
+}
+
+.matrix-panel h2 {
+    color: #e5e7eb;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.matrix-info {
+    margin-bottom: 20px;
+}
+
+.matrix-dimensions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.matrix-dimensions span {
+    color: #aeb9ca;
+    font-size: 12px;
+}
+
+.matrix-preview {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #111827;
+    border: 1px solid #2b374a;
+    border-radius: 8px;
+}
+
+.matrix-preview p {
+    color: #60a5fa;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.matrix-description {
+    margin-top: 15px;
+    color: #9ca3af;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* POKAZIVAČ TRENUTNE REPRODUKCIJE */
+
+.note-cell.playback-current {
+    outline: 2px solid #60a5fa;
+    outline-offset: -2px;
+    background-color: #263f66;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* AKTIVNA REPRODUKCIJA */
+
+body.is-playing .play-btn {
+    background-color: #15803d;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.35);
+}
+
+body.is-playing .note-cell.playback-current {
+    background-color: #1d4ed8;
+    border-color: #93c5fd;
+}
+
+
+/* BPM KONTROLER */
+
+.bpm-control {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.bpm-control input {
+    width: 48px;
+    background-color: #111827;
+    border: 1px solid #35445a;
+    border-radius: 4px;
+    color: #60a5fa;
+    font-weight: bold;
+    text-align: center;
+    padding: 5px 2px;
+    outline: none;
+}
+
+/* UKLANJANJE AUTOMATSKIH STRELICA */
+
+.bpm-control input::-webkit-inner-spin-button,
+.bpm-control input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.bpm-control input {
+    -moz-appearance: textfield;
+}
+
+
+/* VANJSKI BPM GUMBI */
+
+.bpm-btn {
+    width: 23px;
+    height: 23px;
+    background-color: #35445a;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.bpm-btn:hover {
+    background-color: #2563eb;
+}
+
+
+/* ODABIR NAČINA REPRODUKCIJE */
+
+.playback-mode {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 155px;
+}
+
+.playback-mode label {
+    color: #aeb9ca;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.7px;
+}
+
+.playback-mode select {
+    background-color: #1e293b;
+    border: 1px solid #35445a;
+    border-radius: 6px;
+    color: #60a5fa;
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.playback-mode select:hover {
+    background-color: #263750;
+    border-color: #3b82f6;
+}
+
+.playback-mode select:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.playback-mode select option {
+    background-color: #1e293b;
+    color: white;
+}
+
+
+/* MATRIČNI LABORATORIJ - MALI PRIKAZ MATRICE */
+
+.matrix-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    grid-template-rows: repeat(49, 2px);
+    gap: 1px;
+
+    width: 100%;
+    margin-top: 12px;
+    padding: 8px;
+
+    background-color: #111827;
+    border: 1px solid #35445a;
+    border-radius: 6px;
+}
+
+.matrix-mini-cell {
+    min-width: 0;
+    min-height: 0;
+
+    background-color: #29374b;
+    border-radius: 1px;
+
+    transition: background-color 0.15s ease;
+}
+
+.matrix-mini-cell.active {
+    background-color: #3b82f6;
+    box-shadow: 0 0 3px rgba(59, 130, 246, 0.5);
+}
+
+
+/* TRAKA POPUNJENOSTI MATRICE */
+
+.matrix-fill-wrapper {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #35445a;
+}
+
+.matrix-fill-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.matrix-fill-heading span {
+    color: #aeb9ca;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.matrix-fill-heading strong {
+    color: #60a5fa;
+    font-size: 12px;
+}
+
+.matrix-fill-track {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    background-color: #29374b;
+    border-radius: 10px;
+}
+
+.matrix-fill-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    border-radius: 10px;
+    transition: width 0.25s ease;
+}
+
+
+/* GUMBI ZA SPREMANJE I UČITAVANJE PROJEKTA */
+
+.project-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-left: 5px;
+}
+
+.project-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 9px 11px;
+
+    border: 1px solid #35445a;
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* GUMB SPREMI */
+
+.save-btn {
+    background-color: #1e3a65;
+    border-color: #2563eb;
+    color: #93c5fd;
+}
+
+.save-btn:hover {
+    background-color: #2563eb;
+    border-color: #60a5fa;
+    color: white;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.25);
+}
+
+/* GUMB UČITAJ */
+
+.load-btn {
+    background-color: #1d3d37;
+    border-color: #475569;
+    color: #cbd5e1;
+}
+
+.load-btn:hover {
+    background-color: #43a18d;
+    border-color: #94a3b8;
+    color: white;
+}
+
+/* IKONE U GUMBIMA */
+
+.project-btn span {
+    font-size: 15px;
+    line-height: 10px;
+    font-weight: bold;
+}
+
+
+/* PRILAGODBA ZA SREDNJE EKRANE */
+
+@media (max-width: 1100px) {
+
+    .topbar {
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .top-controls {
+        flex-wrap: wrap;
+    }
+
+    .app-container {
+        grid-template-columns: 160px minmax(0, 1fr) 220px;
+    }
+
+    .app-container:has(> .matrix-panel.panel-hidden) {
+        grid-template-columns: 160px minmax(0, 1fr);
+    }
+
+}
+
+
+/* PRILAGODBA ZA MOBITELE I UŽE EKRANE */
+
+@media (max-width: 700px) {
+
+    .app-container {
+        grid-template-columns: 1fr;
+    }
+
+    .app-container:has(> .matrix-panel:not(.panel-hidden)) {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        align-items: center;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .section-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .nav-item {
+        width: auto;
+        white-space: nowrap;
+    }
+
+    .workspace {
+        overflow-x: auto;
+        padding: 15px;
+    }
+
+    .timeline,
+    .piano-section {
+        min-width: 700px;
+    }
+
+    .matrix-panel {
+        border-left: none;
+        border-top: 1px solid #2b374a;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .top-controls {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+}

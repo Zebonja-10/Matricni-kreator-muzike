@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Matrični kreator muzike</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- GORNJA NAVIGACIJA -->
+    <header class="topbar">
+
+        <div class="logo">
+            <span class="logo-icon">MKM</span>
+            <span>MATRIČNI KREATOR MUZIKE</span>
+        </div>
+
+        <div class="project-name">
+            PROJEKT 01
+        </div>
+
+        <div class="top-controls">
+
+            <div class="instrument">
+                INSTRUMENT: <strong>KLAVIR</strong>
+            </div>
+
+            <!-- BPM KONTROLER -->
+            <div class="bpm-control">
+
+                BPM
+
+                <button class="bpm-btn" id="bpmDecrease" type="button">
+                    −
+                </button>
+
+                <input
+                    type="number"
+                    id="bpmInput"
+                    value="120"
+                    min="40"
+                    max="240"
+                    aria-label="Brzina reprodukcije u BPM">
+
+                <button class="bpm-btn" id="bpmIncrease" type="button">
+                    +
+                </button>
+
+            </div>
+
+            <!-- NAČIN REPRODUKCIJE -->
+            <div class="playback-mode">
+
+                <label for="playbackMode">REPRODUKCIJA:</label>
+
+                <select id="playbackMode">
+                    <option value="single">Samo odabrani takt</option>
+                    <option value="all" selected>Sva četiri takta</option>
+                </select>
+
+            </div>
+
+            <!-- GUMBI ZA REPRODUKCIJU -->
+            <button class="control-btn play-btn" type="button">
+                POKRENI
+            </button>
+
+            <button class="control-btn stop-btn" type="button">
+                ZAUSTAVI
+            </button>
+
+            <!-- SPREMANJE, UČITAVANJE, IZVOZ I UVOZ -->
+            <div class="project-controls">
+
+                <button
+                    class="project-btn save-btn"
+                    id="saveProjectButton"
+                    type="button">
+                    <span>↓</span> SPREMI
+                </button>
+
+                <button
+                    class="project-btn load-btn"
+                    id="loadProjectButton"
+                    type="button">
+                    <span>↑</span> UČITAJ
+                </button>
+
+                <button
+                    class="project-btn export-btn"
+                    id="exportProjectButton"
+                    type="button">
+                    <span>⇩</span> IZVEZI JSON
+                </button>
+
+                <button
+                    class="project-btn import-btn"
+                    id="importProjectButton"
+                    type="button">
+                    <span>⇧</span> UVEZI JSON
+                </button>
+
+                <input
+                    type="file"
+                    id="importProjectFile"
+                    accept=".json,application/json"
+                    hidden>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- GLAVNI RASPORED -->
+    <div class="app-container">
+
+
+        <!-- LIJEVA NAVIGACIJA -->
+        <aside class="sidebar">
+
+            <p class="section-label">RADNI PROSTOR</p>
+
+            <nav>
+
+                <button
+                    class="nav-item active"
+                    data-panel="pianoPanel"
+                    type="button"
+                    aria-controls="pianoPanel"
+                    aria-pressed="true">
+                    Klavirska matrica
+                </button>
+
+                <button
+                    class="nav-item active"
+                    data-panel="timelinePanel"
+                    type="button"
+                    aria-controls="timelinePanel"
+                    aria-pressed="true">
+                    Vremenska crta
+                </button>
+
+                <button
+                    class="nav-item active"
+                    data-panel="matrixPanel"
+                    type="button"
+                    aria-controls="matrixPanel"
+                    aria-pressed="true">
+                    Matrični laboratorij
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <p class="section-label">PROJEKT</p>
+
+                <p class="project-status" id="projectStatus">
+                    Nespremljeni projekt
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- SREDIŠNJI RADNI PROSTOR -->
+        <main class="workspace">
+
+
+            <!-- NASLOV KLAVIRSKE MATRICE -->
+            <div class="workspace-header">
+
+                <div>
+                    <h1>Klavirska matrica</h1>
+
+                    <p>
+                        Stvaraj i uređuj svoju melodiju.
+                    </p>
+                </div>
+
+                <div class="bar-label">
+                    TAKT 01
+                </div>
+
+            </div>
+
+
+            <!-- VREMENSKA CRTA -->
+            <section class="timeline" id="timelinePanel">
+
+                <div class="panel-heading">
+
+                    <h2>Vremenska crta</h2>
+
+                    <span>4 TAKTA</span>
+
+                </div>
+
+                <div class="timeline-bars">
+
+                    <div class="timeline-bar active">
+                        TAKT 01
+                    </div>
+
+                    <div class="timeline-bar">
+                        TAKT 02
+                    </div>
+
+                    <div class="timeline-bar">
+                        TAKT 03
+                    </div>
+
+                    <div class="timeline-bar">
+                        TAKT 04
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- KLAVIRSKA MATRICA -->
+            <section class="piano-section" id="pianoPanel">
+
+                <div class="piano-grid">
+
+                    <!-- OZNAKE TONOVA -->
+                    <div
+                        class="note-labels"
+                        id="noteLabels">
+                    </div>
+
+                    <!-- MREŽA ZA NOTE -->
+                    <div
+                        class="grid-area"
+                        id="pianoGrid">
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- DESNI MATRIČNI LABORATORIJ -->
+        <aside class="matrix-panel" id="matrixPanel">
+
+            <h2>Matrični laboratorij</h2>
+
+            <p class="panel-description">
+                Pregled matematičke matrice
+            </p>
+
+            <div class="matrix-info">
+
+                <span>Odabrana matrica</span>
+
+                <strong>M1</strong>
+
+            </div>
+
+            <div class="matrix-dimensions">
+
+                <span>49 × 16</span>
+
+                <small>784 ELEMENATA</small>
+
+            </div>
+
+            <div class="matrix-preview">
+
+                <p>
+                    PREGLED MATRICE
+                </p>
+
+            </div>
+
+            <div class="matrix-description">
+
+                <p>REDCI: 49</p>
+
+                <p>STUPCI: 16</p>
+
+                <p>INSTRUMENT: KLAVIR</p>
+
+            </div>
+
+        </aside>
+
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="js/main.js"></script>
+
+</body>
+
+</html>
